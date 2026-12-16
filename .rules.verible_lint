@@ -1,0 +1,3 @@
+# Verible lint rules. Defaults are on; any change is listed with a reason.
+# Full rule list: verible-verilog-lint --help_rules=all
+line-length=length:100

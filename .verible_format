@@ -1,0 +1,6 @@
+--column_limit=100
+--indentation_spaces=2
+--wrap_spaces=4
+--port_declarations_alignment=align
+--named_port_alignment=align
+--assignment_statement_alignment=align

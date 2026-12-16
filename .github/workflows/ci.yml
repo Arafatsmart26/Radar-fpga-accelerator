@@ -25,7 +25,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.TOOLS_PREFIX }}
-          key: eda-${{ runner.os }}-verilator-${{ env.VERILATOR_VERSION }}-verible-${{ env.VERIBLE_VERSION }}
+          key: eda-v2-${{ runner.os }}-verilator-${{ env.VERILATOR_VERSION }}-verible-${{ env.VERIBLE_VERSION }}
       - name: Install tools
         run: |
           sudo apt-get update
@@ -60,7 +60,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.TOOLS_PREFIX }}
-          key: eda-${{ runner.os }}-verilator-${{ env.VERILATOR_VERSION }}-verible-${{ env.VERIBLE_VERSION }}
+          key: eda-v2-${{ runner.os }}-verilator-${{ env.VERILATOR_VERSION }}-verible-${{ env.VERIBLE_VERSION }}
       - name: Install tools
         run: |
           sudo apt-get update

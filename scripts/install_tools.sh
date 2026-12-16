@@ -23,11 +23,15 @@ mkdir -p "$TOOLS_PREFIX/bin"
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 
 install_verilator() {
+  # Runtime needs (Verilator compiles the generated C++ with make + g++).
+  $SUDO apt-get install -y --no-install-recommends make g++ perl python3
   if [ -x "$TOOLS_PREFIX/bin/verilator" ]; then
     echo "verilator already in $TOOLS_PREFIX"; return
   fi
+  # No ccache: configure would bake it into every generated Makefile, which
+  # then breaks on machines (or CI jobs) that restore the build without it.
   $SUDO apt-get install -y --no-install-recommends \
-    git make autoconf g++ flex bison help2man libfl-dev perl python3 ccache
+    git autoconf flex bison help2man libfl-dev
   local src; src="$(mktemp -d)"
   git clone --depth 1 --branch "$VERILATOR_VERSION" \
     https://github.com/verilator/verilator.git "$src/verilator"

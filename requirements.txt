@@ -1,0 +1,7 @@
+# Python dependencies for the golden model, testbenches and PC tools.
+cocotb==2.0.1
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pytest>=8.0
+pyserial>=3.5

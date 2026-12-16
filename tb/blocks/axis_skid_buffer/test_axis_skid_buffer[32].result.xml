@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797411497" />
+    <testcase name="full_throughput" classname="test_axis_skid_buffer" file="/home/user/radar-fpga-accelerator/tb/blocks/axis_skid_buffer/test_axis_skid_buffer.py" lineno="51" time="0.0067234039306640625" sim_time_ns="1315.0" ratio_time="195585.4524822695" />
+    <testcase name="random_backpressure" classname="test_axis_skid_buffer" file="/home/user/radar-fpga-accelerator/tb/blocks/axis_skid_buffer/test_axis_skid_buffer.py" lineno="68" time="0.643028736114502" sim_time_ns="157010.0" ratio_time="244172.60253209237" />
+    <testcase name="reset_mid_stream" classname="test_axis_skid_buffer" file="/home/user/radar-fpga-accelerator/tb/blocks/axis_skid_buffer/test_axis_skid_buffer.py" lineno="90" time="0.0002651214599609375" sim_time_ns="50.0" ratio_time="188592.80575539568" />
+  </testsuite>
+</testsuites>

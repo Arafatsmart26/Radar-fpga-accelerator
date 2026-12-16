@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERILATOR_VERSION: v5.040
+  VERIBLE_VERSION: v0.0-3946-g851d3ff4
+  TOOLS_PREFIX: /home/runner/.local/eda
+
+jobs:
+  lint:
+    name: Lint (Verible + Verilator)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache EDA tools
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.TOOLS_PREFIX }}
+          key: eda-v2-${{ runner.os }}-verilator-${{ env.VERILATOR_VERSION }}-verible-${{ env.VERIBLE_VERSION }}
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          scripts/install_tools.sh verible
+          scripts/install_tools.sh verilator
+          echo "$TOOLS_PREFIX/bin" >> "$GITHUB_PATH"
+      - run: make lint
+
+  model:
+    name: Golden model (pytest)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: make model
+
+  sim:
+    name: Simulation (cocotb + Verilator)
+    runs-on: ubuntu-24.04
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Cache EDA tools
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.TOOLS_PREFIX }}
+          key: eda-v2-${{ runner.os }}-verilator-${{ env.VERILATOR_VERSION }}-verible-${{ env.VERIBLE_VERSION }}
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          scripts/install_tools.sh verilator
+          echo "$TOOLS_PREFIX/bin" >> "$GITHUB_PATH"
+          pip install -r requirements.txt
+      - run: make sim
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-results
+          path: build/sim/**/results.xml
+          if-no-files-found: ignore
+
+  formal:
+    name: Formal (SymbiYosys)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          scripts/install_tools.sh formal
+          echo "$TOOLS_PREFIX/bin" >> "$GITHUB_PATH"
+      - run: make formal
+      - name: Upload counterexamples
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-traces
+          path: formal/**/engine_*/*.vcd

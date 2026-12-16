@@ -1,0 +1,38 @@
+# Build outputs
+build/
+sim_build/
+results.xml
+*.vcd
+*.fst
+*.ghw
+
+# SymbiYosys work directories
+formal/*/*_prove/
+formal/*/*_cover/
+formal/*/*_bmc/
+
+# Vivado
+*.jou
+*.log
+*.str
+.Xil/
+vivado*.backup.*
+usage_statistics_webtalk.*
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
